@@ -1,10 +1,10 @@
+
 export interface Project {
   id: string;
   slug: string;
 
   title: string;
   description: string;
-
   location: string;
 
   type: string;
@@ -18,7 +18,6 @@ export interface Project {
   sqYardsRange: string;
 
   approvalStatus: string;
-
   bankLoanAvailable: boolean;
 
   highlights: string[];
@@ -35,8 +34,8 @@ export const PROJECTS_DATA: Project[] = [
       "A thoughtfully planned residential development designed for comfortable living, modern infrastructure and long-term investment potential.",
     location: "Moradabad, Uttar Pradesh",
     type: "Residential Plots",
-    image: "/images/hero/hero-banner.jpg",
-    coverImage: "/images/hero/hero-banner.jpg",
+    image: "/images/projects/signature-residency.jpg",
+    coverImage: "/images/projects/signature-residency-cover.jpg",
     price: "₹15.95 Lakh",
     startingPrice: "₹15.95 Lakh",
     pricePerSqYd: "Contact for current pricing",
@@ -60,8 +59,8 @@ export const PROJECTS_DATA: Project[] = [
       "A premium plotted development created for families looking for comfortable surroundings and future growth potential.",
     location: "Moradabad, Uttar Pradesh",
     type: "Residential Plots",
-    image: "/images/hero/hero-banner.jpg",
-    coverImage: "/images/hero/hero-banner.jpg",
+    image: "/images/projects/gulab-enclave.jpg",
+    coverImage: "/images/projects/gulab-enclave-cover.jpg",
     price: "₹12.50 Lakh",
     startingPrice: "₹12.50 Lakh",
     pricePerSqYd: "Contact for current pricing",
@@ -85,8 +84,8 @@ export const PROJECTS_DATA: Project[] = [
       "A premium plotted development focused on spacious layouts, accessibility and thoughtful community planning.",
     location: "Moradabad, Uttar Pradesh",
     type: "Premium Plots",
-    image: "/images/hero/hero-banner.jpg",
-    coverImage: "/images/hero/hero-banner.jpg",
+    image: "/images/projects/high-vision-greens.jpg",
+    coverImage: "/images/projects/high-vision-greens-cover.jpg",
     price: "₹10.95 Lakh",
     startingPrice: "₹10.95 Lakh",
     pricePerSqYd: "Contact for current pricing",
@@ -102,5 +101,12 @@ export const PROJECTS_DATA: Project[] = [
     featured: true,
   },
 ];
+
+export const FEATURED_PROJECTS = PROJECTS_DATA.filter(
+  (project) => project.featured
+);
+
+export const getProjectBySlug = (slug: string): Project | undefined =>
+  PROJECTS_DATA.find((project) => project.slug === slug);
 
 export default PROJECTS_DATA;
