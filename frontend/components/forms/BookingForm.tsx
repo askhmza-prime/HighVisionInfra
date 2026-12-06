@@ -1,37 +1,83 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
-import { CalendarDays, Mail, Phone, User } from "lucide-react";
-import { useSearchParams } from "next/navigation";
+import {
+  FormEvent,
+  Suspense,
+  useEffect,
+  useState,
+} from "react";
 
+import {
+  ArrowRight,
+  CalendarDays,
+  Mail,
+  Phone,
+  ShieldCheck,
+  User,
+} from "lucide-react";
+
+import { useSearchParams } from "next/navigation";
 import { PROJECTS_DATA } from "@/data/projects";
 
-export default function BookingForm() {
+/* =====================================================
+   SHARED UTILITIES
+===================================================== */
+
+function getLocalDate(): string {
+  const now = new Date();
+  const local = new Date(
+    now.getTime() - now.getTimezoneOffset() * 60000
+  );
+
+  return local.toISOString().slice(0, 10);
+}
+
+const inputClass =
+  "w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-4 text-gray-900 outline-none transition focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/10";
+
+const barInput =
+  "h-[52px] w-full rounded-md border border-gold/25 bg-white/[0.03] pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-white/55 focus:border-gold focus:bg-white/[0.06]";
+
+const barIcon =
+  "pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gold";
+
+/* =====================================================
+   FULL BOOKING FORM
+===================================================== */
+
+function BookingFormInner() {
   const searchParams = useSearchParams();
 
   const projectFromUrl = searchParams.get("project") ?? "";
 
   const [submitted, setSubmitted] = useState(false);
-
   const [project, setProject] = useState(projectFromUrl);
+  const [minDate, setMinDate] = useState("");
 
   useEffect(() => {
     setProject(projectFromUrl);
   }, [projectFromUrl]);
 
+  useEffect(() => {
+    setMinDate(getLocalDate());
+  }, []);
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    // Phase 1:
-    // frontend-only submission state.
-    // Backend storage will be connected in Phase 2.
+    const form = event.currentTarget;
+
+    if (!form.reportValidity()) return;
 
     setSubmitted(true);
   }
 
   if (submitted) {
     return (
-      <div className="rounded-3xl border border-gray-200 bg-white p-8 text-center shadow-card sm:p-12">
+      <div
+        role="status"
+        className="rounded-3xl border border-gray-200 bg-white p-8 text-center shadow-card sm:p-12"
+      >
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-2xl text-green-600">
           ✓
         </div>
@@ -41,9 +87,10 @@ export default function BookingForm() {
         </h2>
 
         <p className="mx-auto mt-3 max-w-lg leading-7 text-gray-500">
-          Thank you. Your site visit request has been recorded in this
-          frontend prototype. Actual lead storage will be connected in
-          Phase 2.
+          Thank you for your interest. This frontend prototype
+          has recorded your submission state. Our actual lead
+          storage and confirmation system will be connected
+          separately.
         </p>
 
         <button
@@ -67,8 +114,12 @@ export default function BookingForm() {
         Fill in the details below and our team can contact you.
       </p>
 
-      <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+      <form
+        onSubmit={handleSubmit}
+        className="mt-8 space-y-6"
+      >
         <div className="grid gap-6 md:grid-cols-2">
+
           {/* Name */}
           <label className="block">
             <span className="mb-2 block text-sm font-medium text-gray-700">
@@ -82,8 +133,9 @@ export default function BookingForm() {
                 required
                 name="name"
                 type="text"
+                autoComplete="name"
                 placeholder="Your name"
-                className="w-full rounded-xl border border-gray-200 py-3 pl-11 pr-4 outline-none transition focus:border-brand-gold"
+                className={inputClass}
               />
             </div>
           </label>
@@ -101,8 +153,12 @@ export default function BookingForm() {
                 required
                 name="phone"
                 type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                pattern="[+0-9 ]{10,15}"
+                title="Enter a valid mobile number"
                 placeholder="+91"
-                className="w-full rounded-xl border border-gray-200 py-3 pl-11 pr-4 outline-none transition focus:border-brand-gold"
+                className={inputClass}
               />
             </div>
           </label>
@@ -119,8 +175,9 @@ export default function BookingForm() {
               <input
                 name="email"
                 type="email"
+                autoComplete="email"
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-gray-200 py-3 pl-11 pr-4 outline-none transition focus:border-brand-gold"
+                className={inputClass}
               />
             </div>
           </label>
@@ -136,7 +193,7 @@ export default function BookingForm() {
               name="project"
               value={project}
               onChange={(event) => setProject(event.target.value)}
-              className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 outline-none transition focus:border-brand-gold"
+              className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition focus:border-brand-gold"
             >
               <option value="">Select a project</option>
 
@@ -161,7 +218,8 @@ export default function BookingForm() {
                 required
                 name="date"
                 type="date"
-                className="w-full rounded-xl border border-gray-200 py-3 pl-11 pr-4 outline-none transition focus:border-brand-gold"
+                min={minDate || undefined}
+                className={inputClass}
               />
             </div>
           </label>
@@ -176,9 +234,10 @@ export default function BookingForm() {
               required
               name="time"
               type="time"
-              className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none transition focus:border-brand-gold"
+              className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition focus:border-brand-gold"
             />
           </label>
+
         </div>
 
         {/* Message */}
@@ -191,7 +250,7 @@ export default function BookingForm() {
             name="message"
             rows={4}
             placeholder="Anything you'd like us to know?"
-            className="w-full resize-none rounded-xl border border-gray-200 px-4 py-3 outline-none transition focus:border-brand-gold"
+            className="w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition focus:border-brand-gold"
           />
         </label>
 
@@ -203,9 +262,160 @@ export default function BookingForm() {
         </button>
 
         <p className="text-center text-xs text-gray-400">
-          Secure frontend form • Lead storage will be connected in Phase 2.
+          Secure frontend form • Lead storage will be connected separately.
         </p>
       </form>
     </div>
   );
+}
+
+/* =====================================================
+   BOOKING FORM EXPORT WITH SUSPENSE
+===================================================== */
+
+export default function BookingForm() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[400px] animate-pulse rounded-3xl bg-gray-100" />
       }
+    >
+      <BookingFormInner />
+    </Suspense>
+  );
+}
+
+/* =====================================================
+   INLINE BOOKING BAR (HOMEPAGE)
+===================================================== */
+
+export function InlineBookingBar() {
+  const [submitted, setSubmitted] = useState(false);
+  const [date, setDate] = useState("");
+  const [minDate, setMinDate] = useState("");
+
+  useEffect(() => {
+    setMinDate(getLocalDate());
+  }, []);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    setSubmitted(true);
+    setDate("");
+  }
+
+  return (
+    <div className="gold-frame relative px-5 pb-6 pt-7 sm:px-8 lg:pt-9">
+
+      <h2 className="font-display text-2xl font-medium text-white sm:text-[1.7rem]">
+        <span className="text-gold-light">
+          Book Your Site Visit
+        </span>{" "}
+        in 30 Seconds
+      </h2>
+
+      {submitted ? (
+        <div
+          role="status"
+          className="mt-5 flex flex-col gap-3 rounded-lg border border-gold/30 bg-gold/10 px-4 py-4 text-sm text-white sm:flex-row sm:items-center"
+        >
+          <ShieldCheck className="h-5 w-5 shrink-0 text-gold" />
+
+          <span>
+            Thank you. Your request has been received in
+            this frontend prototype.
+          </span>
+
+          <button
+            type="button"
+            onClick={() => setSubmitted(false)}
+            className="text-left font-semibold text-gold underline-offset-4 hover:underline sm:ml-auto"
+          >
+            Book another
+          </button>
+        </div>
+      ) : (
+        <form
+          onSubmit={handleSubmit}
+          className="mt-5 grid gap-3 lg:grid-cols-[1fr_1fr_1fr_auto] lg:gap-4"
+        >
+
+          {/* Name */}
+          <label className="relative block">
+            <span className="sr-only">Your Name</span>
+
+            <User className={barIcon} />
+
+            <input
+              required
+              name="name"
+              type="text"
+              autoComplete="name"
+              placeholder="Your Name"
+              className={barInput}
+            />
+          </label>
+
+          {/* Phone */}
+          <label className="relative block">
+            <span className="sr-only">Mobile Number</span>
+
+            <Phone className={barIcon} />
+
+            <input
+              required
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              pattern="[+0-9 ]{10,15}"
+              title="Enter a valid mobile number"
+              placeholder="Mobile Number"
+              className={barInput}
+            />
+          </label>
+
+          {/* Date */}
+          <label className="relative block">
+            <span className="sr-only">Preferred Date</span>
+
+            <CalendarDays className={barIcon} />
+
+            <input
+              required
+              name="date"
+              type="date"
+              min={minDate || undefined}
+              value={date}
+              onChange={(event) => setDate(event.target.value)}
+              className={`${barInput} [color-scheme:dark]`}
+            />
+          </label>
+
+          {/* Submit */}
+          <button
+            type="submit"
+            className="btn-gold h-[52px] w-full px-8 lg:w-auto"
+          >
+            <span>Schedule Visit</span>
+            <ArrowRight className="h-4 w-4" />
+          </button>
+
+        </form>
+      )}
+
+      <ul className="mt-5 flex flex-col items-center justify-center gap-2 text-xs text-white/70 sm:flex-row sm:gap-8">
+        <li className="flex items-center gap-2">
+          <ShieldCheck className="h-4 w-4 text-gold" />
+          Our expert will contact you to confirm your visit.
+        </li>
+
+        <li className="flex items-center gap-2">
+          <ShieldCheck className="h-4 w-4 text-gold" />
+          100% Secure &amp; Confidential
+        </li>
+      </ul>
+    </div>
+  );
+}
