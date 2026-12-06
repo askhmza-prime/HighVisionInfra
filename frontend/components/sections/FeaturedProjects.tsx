@@ -1,57 +1,43 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import ProjectGrid from "@/components/cards/ProjectGrid";
-import { PROJECTS_DATA } from "@/data/projects";
+import { LANDMARK_PROJECTS } from "@/data/projects";
 
 export default function FeaturedProjects() {
   return (
-    <section className="bg-white py-20 sm:py-24 lg:py-28">
+    <section
+      aria-labelledby="landmarks-heading"
+      className="bg-cream pb-12 pt-16 sm:pt-20"
+    >
       <div className="container-custom">
-        {/* Section Header */}
-        <div className="mb-12 flex flex-col gap-7 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-px w-8 bg-brand-gold" />
-
-              <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand-gold">
-                Featured Projects
-              </span>
-            </div>
-
-            <h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-[-0.025em] text-brand-emerald sm:text-4xl lg:text-5xl">
-              Places worth
-              <span className="font-serif font-normal italic text-brand-gold">
-                {" "}coming home to.
-              </span>
-            </h2>
-
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
-              Explore thoughtfully planned developments in promising
-              locations, designed around comfortable living and long-term
-              value.
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-deep">
+              Our Landmarks
             </p>
+
+            <h2
+              id="landmarks-heading"
+              className="mt-3 max-w-md font-display text-4xl font-medium leading-[1.1] text-obsidian sm:text-[2.75rem]"
+            >
+              Spaces that define a new standard of living.
+            </h2>
           </div>
 
-          {/* View All */}
           <Link
             href="/projects"
-            className="group inline-flex w-fit items-center gap-3 rounded-xl border border-brand-border bg-white px-5 py-3 text-sm font-semibold text-brand-emerald transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-gold hover:shadow-soft"
+            className="group inline-flex w-fit items-center gap-2 text-sm font-semibold text-obsidian transition-colors duration-300 hover:text-gold-deep"
           >
             <span>View All Projects</span>
-
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-parchment transition-colors duration-300 group-hover:bg-brand-gold group-hover:text-white">
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </span>
+            <ArrowRight className="h-4 w-4 text-gold-deep transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </div>
 
-        {/* Projects */}
-        <ProjectGrid
-          projects={PROJECTS_DATA}
-          featuredOnly
-        />
+        <div className="mt-8">
+          <ProjectGrid projects={LANDMARK_PROJECTS} variant="landmark" />
+        </div>
       </div>
     </section>
   );
-              }
+}
