@@ -2,11 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* =========================
-   High Vision Infra
-   Global Design System
-========================= */
-
 :root {
   --background: #f8f6f1;
   --foreground: #1f2937;
@@ -22,11 +17,14 @@
   --brand-slate: #1f2937;
 
   --brand-border: #e5e7eb;
-}
 
-/* =========================
-   Base
-========================= */
+  /* Obsidian / gold theme */
+  --obsidian: #061417;
+  --obsidian-soft: #08191d;
+  --gold: #d4a24c;
+  --gold-deep: #c9963b;
+  --cream: #f6f3ec;
+}
 
 html {
   scroll-behavior: smooth;
@@ -36,34 +34,22 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-
-  font-family: var(--font-inter), system-ui, sans-serif;
-
+  font-family: var(--font-jakarta, system-ui), system-ui, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
-
-/* Elegant display typography */
 
 h1,
 h2,
 h3,
 .display-font {
-  font-family: var(--font-cormorant), Georgia, serif;
+  font-family: var(--font-cormorant, Georgia), Georgia, serif;
 }
-
-/* =========================
-   Selection
-========================= */
 
 ::selection {
   background: var(--brand-gold);
   color: var(--brand-white);
 }
-
-/* =========================
-   Components
-========================= */
 
 @layer components {
   .container-custom {
@@ -88,4 +74,51 @@ h3,
       padding-right: 2rem;
     }
   }
-   }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.28em] text-gold;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-b from-gold-light to-gold-deep text-sm font-semibold text-obsidian shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110;
+  }
+
+  .gold-frame {
+    @apply rounded-2xl border border-gold/40 bg-gradient-to-b from-obsidian-card/90 to-obsidian-soft/90 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)];
+  }
+
+  .gold-corners {
+    position: relative;
+  }
+
+  .gold-corners::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    z-index: 2;
+    pointer-events: none;
+
+    --corner: 28px;
+    --line: 1.5px;
+    --tone: rgba(212, 162, 76, 0.9);
+
+    background:
+      linear-gradient(var(--tone), var(--tone)) top left / var(--corner) var(--line) no-repeat,
+      linear-gradient(var(--tone), var(--tone)) top left / var(--line) var(--corner) no-repeat,
+      linear-gradient(var(--tone), var(--tone)) top right / var(--corner) var(--line) no-repeat,
+      linear-gradient(var(--tone), var(--tone)) top right / var(--line) var(--corner) no-repeat,
+      linear-gradient(var(--tone), var(--tone)) bottom left / var(--corner) var(--line) no-repeat,
+      linear-gradient(var(--tone), var(--tone)) bottom left / var(--line) var(--corner) no-repeat,
+      linear-gradient(var(--tone), var(--tone)) bottom right / var(--corner) var(--line) no-repeat,
+      linear-gradient(var(--tone), var(--tone)) bottom right / var(--line) var(--corner) no-repeat;
+  }
+
+  .gold-corners::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    z-index: 2;
+    pointer-events: none;
+    border: 1px solid rgba(212, 162, 76, 0.22);
+  }
+}
