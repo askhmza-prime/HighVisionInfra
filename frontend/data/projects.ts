@@ -1,4 +1,8 @@
 
+/* =====================================================
+   PROJECT DATABASE
+===================================================== */
+
 export interface Project {
   id: string;
   slug: string;
@@ -25,6 +29,10 @@ export interface Project {
   featured?: boolean;
 }
 
+/* =====================================================
+   PROJECT DATA
+===================================================== */
+
 export const PROJECTS_DATA: Project[] = [
   {
     id: "signature-residency",
@@ -34,8 +42,8 @@ export const PROJECTS_DATA: Project[] = [
       "A thoughtfully planned residential development designed for comfortable living, modern infrastructure and long-term investment potential.",
     location: "Moradabad, Uttar Pradesh",
     type: "Residential Plots",
-    image: "/images/projects/signature-residency.jpg",
-    coverImage: "/images/projects/signature-residency-cover.jpg",
+    image: "/images/hero/hero-banner.jpg",
+    coverImage: "/images/hero/hero-banner.jpg",
     price: "₹15.95 Lakh",
     startingPrice: "₹15.95 Lakh",
     pricePerSqYd: "Contact for current pricing",
@@ -59,8 +67,8 @@ export const PROJECTS_DATA: Project[] = [
       "A premium plotted development created for families looking for comfortable surroundings and future growth potential.",
     location: "Moradabad, Uttar Pradesh",
     type: "Residential Plots",
-    image: "/images/projects/gulab-enclave.jpg",
-    coverImage: "/images/projects/gulab-enclave-cover.jpg",
+    image: "/images/hero/hero-banner.jpg",
+    coverImage: "/images/hero/hero-banner.jpg",
     price: "₹12.50 Lakh",
     startingPrice: "₹12.50 Lakh",
     pricePerSqYd: "Contact for current pricing",
@@ -84,8 +92,8 @@ export const PROJECTS_DATA: Project[] = [
       "A premium plotted development focused on spacious layouts, accessibility and thoughtful community planning.",
     location: "Moradabad, Uttar Pradesh",
     type: "Premium Plots",
-    image: "/images/projects/high-vision-greens.jpg",
-    coverImage: "/images/projects/high-vision-greens-cover.jpg",
+    image: "/images/hero/hero-banner.jpg",
+    coverImage: "/images/hero/hero-banner.jpg",
     price: "₹10.95 Lakh",
     startingPrice: "₹10.95 Lakh",
     pricePerSqYd: "Contact for current pricing",
@@ -102,21 +110,22 @@ export const PROJECTS_DATA: Project[] = [
   },
 ];
 
+/* =====================================================
+   PROJECT HELPERS
+===================================================== */
+
 export const FEATURED_PROJECTS = PROJECTS_DATA.filter(
-  (project) => project.featured
+  (project) => project.featured === true
 );
 
-export const getProjectBySlug = (slug: string): Project | undefined =>
+export const getProjectBySlug = (
+  slug: string
+): Project | undefined =>
   PROJECTS_DATA.find((project) => project.slug === slug);
 
-export default PROJECTS_DATA;
-
-import {
-  PROJECTS_DATA,
-  FEATURED_PROJECTS,
-} from "./projects";
-
-/* Home page: design content */
+/* =====================================================
+   HOMEPAGE PROJECTS
+===================================================== */
 
 export interface LandmarkProject {
   id: string;
@@ -139,27 +148,41 @@ export const LANDMARK_PROJECTS: LandmarkProject[] =
     href: `/projects/${project.slug}`,
   }));
 
-const featured = FEATURED_PROJECTS[0];
+/* =====================================================
+   FEATURED HOMEPAGE PROJECT
+===================================================== */
 
-export const FEATURED_PROJECT = featured
-  ? {
-      title: featured.title,
-      location: featured.location,
-      image: featured.coverImage,
-      href: `/projects/${featured.slug}`,
-      stats: [
-        {
-          value: featured.sqYardsRange,
-          label: "Plot Sizes",
-        },
-        {
-          value: featured.startingPrice,
-          label: "Starting Price",
-        },
-        {
-          value: featured.bankLoanAvailable ? "Available" : "Contact Us",
-          label: "Bank Loan",
-        },
-      ],
-    }
-  : null;
+const featured =
+  FEATURED_PROJECTS[0] ?? PROJECTS_DATA[0];
+
+if (!featured) {
+  throw new Error(
+    "No projects available. Check PROJECTS_DATA."
+  );
+}
+
+export const FEATURED_PROJECT = {
+  title: featured.title,
+  location: featured.location,
+  image: featured.coverImage,
+  href: `/projects/${featured.slug}`,
+
+  stats: [
+    {
+      value: featured.sqYardsRange,
+      label: "Plot Sizes",
+    },
+    {
+      value: featured.startingPrice,
+      label: "Starting Price",
+    },
+    {
+      value: featured.bankLoanAvailable
+        ? "Available"
+        : "Contact Us",
+      label: "Bank Loan",
+    },
+  ],
+} as const;
+
+export default PROJECTS_DATA;
