@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 import defaultTheme from "tailwindcss/defaultTheme";
 
@@ -16,21 +17,6 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          obsidian: {
-  DEFAULT: "#061417",
-  soft: "#08191d",
-  card: "#0a2227",
-  line: "#123137",
-},
-gold: {
-  DEFAULT: "#d4a24c",
-  deep: "#c9963b",
-  light: "#e6bd72",
-},
-cream: {
-  DEFAULT: "#f6f3ec",
-  deep: "#ece6d8",
-},
           gold: "#C9A227",
           goldHover: "#B08C1F",
           emerald: "#0F3D3E",
@@ -38,6 +24,32 @@ cream: {
           parchment: "#F8F6F1",
           border: "#E5E7EB",
         },
+
+        obsidian: {
+          DEFAULT: "#061417",
+          soft: "#08191d",
+          card: "#0a2227",
+          line: "#123137",
+        },
+
+        gold: {
+          DEFAULT: "#d4a24c",
+          deep: "#c9963b",
+          light: "#e6bd72",
+        },
+
+        cream: {
+          DEFAULT: "#f6f3ec",
+          deep: "#ece6d8",
+        },
+      },
+
+      fontFamily: {
+        sans: [
+          "var(--font-jakarta)",
+          ...defaultTheme.fontFamily.sans,
+        ],
+        display: ["var(--font-cormorant)", "Georgia", "serif"],
       },
 
       container: {
@@ -66,7 +78,7 @@ cream: {
 
       backgroundImage: {
         "obsidian-glow":
-  "radial-gradient(60% 55% at 85% 0%, rgba(22,79,80,0.45) 0%, rgba(6,20,23,0) 70%)",
+          "radial-gradient(60% 55% at 85% 0%, rgba(22,79,80,0.45) 0%, rgba(6,20,23,0) 70%)",
         "hero-gradient":
           "linear-gradient(to bottom, #ffffff, #F8F6F1)",
       },
